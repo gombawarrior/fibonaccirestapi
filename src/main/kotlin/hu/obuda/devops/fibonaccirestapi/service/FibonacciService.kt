@@ -5,7 +5,15 @@ import org.springframework.stereotype.Service
 @Service
 class FibonacciService {
     fun fibonacci(n: Int): Int {
-        return if (n == 1) 0
-        else 0 // TODO instead of this logic implement fibonacci
+        if (n <= 1) return n
+        var a = 0
+        var b = 1
+
+        for (i in 2..n) {
+            val temp = a + b
+            a = b
+            b = temp
+        }
+        return b
     }
 }
